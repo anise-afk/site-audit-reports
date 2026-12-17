@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Website Audit Report">
+<title>Website Audit – consolidatedhunter.com</title>
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --surface-2: #f0f3f7; --fg: #172030; --muted: #5d6a7c; --line: #dfe4eb;
+  --accent: #4f46e5; --accent-fg: #ffffff;
+  --ex: #16a34a; --good: #65a30d; --ni: #d97706; --poor: #dc2626; --na: #94a3b8;
+  --crit-bg: #fde8e8; --crit-fg: #b42318; --high-bg: #ffefe0; --high-fg: #b54708;
+  --med-bg: #fef6d3; --med-fg: #8a6300; --low-bg: #e6eefc; --low-fg: #1d4ed8;
+  --ok: #15803d; --bad: #b42318;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131a; --surface: #161d27; --surface-2: #1d2532; --fg: #e5eaf1; --muted: #9aa6b6; --line: #2b3544;
+    --accent: #8b85ff; --accent-fg: #0e131a;
+    --crit-bg: #3b1619; --crit-fg: #ff9e96; --high-bg: #3a2412; --high-fg: #ffba78;
+    --med-bg: #342b0d; --med-fg: #efcd5c; --low-bg: #182a4a; --low-fg: #93b6ff;
+    --ok: #4ade80; --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131a; --surface: #161d27; --surface-2: #1d2532; --fg: #e5eaf1; --muted: #9aa6b6; --line: #2b3544;
+  --accent: #8b85ff; --accent-fg: #0e131a;
+  --crit-bg: #3b1619; --crit-fg: #ff9e96; --high-bg: #3a2412; --high-fg: #ffba78;
+  --med-bg: #342b0d; --med-fg: #efcd5c; --low-bg: #182a4a; --low-fg: #93b6ff;
+  --ok: #4ade80; --bad: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 1.85rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: 0.85em; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: flex-end; }
+.head .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.88rem; color: var(--muted); }
+.theme-toggle { font: inherit; font-size: 0.82rem; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
+/* Gauges */
+.gauges { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.gauge { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.gauge svg { width: 104px; height: 104px; }
+.gauge.big svg { width: 140px; height: 140px; }
+.gauge .track { stroke: var(--surface-2); }
+.gauge .val { font: 700 26px var(--font); fill: var(--fg); }
+.gauge.big .val { font-size: 30px; }
+.gauge .lbl { font-weight: 600; }
+.band-ex { color: var(--ex); } .band-good { color: var(--good); } .band-ni { color: var(--ni); } .band-poor { color: var(--poor); } .band-na { color: var(--na); }
+.stroke-ex { stroke: var(--ex); } .stroke-good { stroke: var(--good); } .stroke-ni { stroke: var(--ni); } .stroke-poor { stroke: var(--poor); } .stroke-na { stroke: var(--na); }
+
+/* Severity */
+.sev-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sev-tile { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sev-tile:hover { border-color: var(--accent); }
+.sev-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.sev-tile .count { font-size: 1.6rem; font-weight: 700; }
+.pill { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.critical { background: var(--crit-bg); color: var(--crit-fg); }
+.pill.high { background: var(--high-bg); color: var(--high-fg); }
+.pill.medium { background: var(--med-bg); color: var(--med-fg); }
+.pill.low { background: var(--low-bg); color: var(--low-fg); }
+
+/* Tables */
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.url { max-width: 340px; word-break: break-all; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; min-width: 80px; }
+.bar > span { display: block; height: 100%; border-radius: 4px; }
+.bg-ex { background: var(--ex); } .bg-good { background: var(--good); } .bg-ni { background: var(--ni); } .bg-poor { background: var(--poor); } .bg-na { background: var(--na); }
+
+/* Summary */
+.summary { max-width: 75ch; display: flex; flex-direction: column; gap: 10px; }
+
+/* Issues */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar input[type="search"] { flex: 1 1 220px; min-width: 0; font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.82rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-link { font: inherit; font-size: 0.82rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 4px; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.issues { list-style: none; margin: 0; padding: 0; }
+.issue { border-top: 1px solid var(--line); }
+.issue:first-child { border-top: 0; }
+.issue summary { list-style: none; display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: start; padding: 14px 4px; cursor: pointer; }
+.issue summary::-webkit-details-marker { display: none; }
+.issue summary .t { font-weight: 600; }
+.issue summary .chev { color: var(--muted); transition: transform .15s; }
+.issue[open] summary .chev { transform: rotate(90deg); }
+.issue .body { padding: 0 4px 18px 108px; display: flex; flex-direction: column; gap: 10px; }
+.fix { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.urls { margin: 0; padding: 10px 12px 10px 28px; max-height: 260px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font: 0.8rem/1.6 var(--mono); color: var(--muted); word-break: break-all; }
+.empty { padding: 24px 4px; color: var(--muted); }
+
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; }
+.kv div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+.ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+.aeo-head { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.aeo-head .stack { flex: 1 1 260px; min-width: 0; }
+.essentials { margin: 4px 0 0; font-size: 0.9rem; color: var(--fg); background: var(--high-bg); border-left: 3px solid var(--high-fg);
+  border-radius: 0 8px 8px 0; padding: 8px 12px; }
+.essentials strong { color: var(--high-fg); }
+.cert-alert { background: var(--crit-bg); color: var(--fg); border-left: 3px solid var(--bad); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 4px; }
+.cert-alert strong { color: var(--crit-fg); }
+.cert-names { color: var(--muted); font-size: 0.85rem; word-break: break-word; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+.intro-note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0;
+  padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; font-size: 1.02rem; line-height: 1.55; }
+.intro-note p { margin: 0; }
+.intro-note p + p { color: var(--muted); }
+
+/* Keyword teaser: the blurred rows are fixed placeholder text, never real suggestions. */
+.kw-lock { position: relative; border-radius: 10px; overflow: hidden; }
+.kw-blur { filter: blur(5px); opacity: 0.75; user-select: none; pointer-events: none; }
+.kw-blur .chip { cursor: default; }
+.kw-cta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 35%, transparent), color-mix(in srgb, var(--surface) 70%, transparent)); }
+.kw-cta .box { max-width: 460px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px 22px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.kw-cta .lock { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; }
+.kw-cta h3 { margin: 0; font-size: 1.15rem; }
+.kw-cta p { margin: 0; }
+.kw-cta .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.kw-cta .perks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; text-align: left; }
+.kw-cta .perks li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+footer { color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+@media (max-width: 860px) {
+  .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gauge.big { grid-column: 1 / -1; }
+  .sev-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: 1fr; }
+  .issue summary { grid-template-columns: 1fr auto; }
+  .issue summary .pill { grid-column: 1 / -1; justify-self: start; }
+  .issue .body { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; font-size: 12px; }
+  .toolbar, .theme-toggle, .no-print { display: none !important; }
+  .card { break-inside: avoid; border-color: #ccc; }
+  .issue { break-inside: avoid; }
+  .urls { max-height: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="stack" style="gap:6px">
+      <span class="eyebrow">Website Audit Report</span>
+      <h1>consolidatedhunter.com</h1>
+      <div class="meta">
+        <span>https://consolidatedhunter.com/</span>
+        <span>December 17, 2026, 12:30 PM</span>        <span class="num">15 pages crawled</span>
+        <span>Lighthouse: Mobile</span>      </div>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button>
+  </header>
+
+  <section class="intro-note" aria-label="About this report">
+    <p>We reviewed <strong>consolidatedhunter.com</strong> and found several opportunities that may be affecting customer inquiries, visitor engagement and the overall user experience. This report sets out what we found and what to fix first.</p>
+    <p>We would be happy to walk you through our findings and recommendations.</p>
+  </section>
+
+    <section class="card" aria-label="Scores">
+    <div class="gauges">
+              <div class="gauge big">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Health: 67">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-ni" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="176.81 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-ni" style="fill: currentColor">67</text>
+          </svg>
+          <span class="lbl">Health</span>
+          <span class="small band-ni">Needs Improvement</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="SEO: 83">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-good" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="219.03 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-good" style="fill: currentColor">83</text>
+          </svg>
+          <span class="lbl">SEO</span>
+          <span class="small band-good">Good</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Performance: 19">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-poor" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="50.14 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-poor" style="fill: currentColor">19</text>
+          </svg>
+          <span class="lbl">Performance</span>
+          <span class="small band-poor">Poor</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Security: 82">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-good" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="216.39 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-good" style="fill: currentColor">82</text>
+          </svg>
+          <span class="lbl">Security</span>
+          <span class="small band-good">Good</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Accessibility: 80">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-good" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="211.12 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-good" style="fill: currentColor">80</text>
+          </svg>
+          <span class="lbl">Accessibility</span>
+          <span class="small band-good">Good</span>
+        </div>
+          </div>
+  </section>
+  
+  <section class="sev-row" aria-label="Issues by severity">
+          <button type="button" class="card sev-tile" data-sev-filter="critical" aria-pressed="false">
+        <span class="pill critical">critical</span>
+        <span class="count num">1</span>
+      </button>
+          <button type="button" class="card sev-tile" data-sev-filter="high" aria-pressed="false">
+        <span class="pill high">high</span>
+        <span class="count num">9</span>
+      </button>
+          <button type="button" class="card sev-tile" data-sev-filter="medium" aria-pressed="false">
+        <span class="pill medium">medium</span>
+        <span class="count num">16</span>
+      </button>
+          <button type="button" class="card sev-tile" data-sev-filter="low" aria-pressed="false">
+        <span class="pill low">low</span>
+        <span class="count num">14</span>
+      </button>
+      </section>
+
+    <section class="card stack">
+    <h2>Executive summary</h2>
+    <div class="summary">
+              <p>Your website currently has an overall health score of 67 out of 100, which places it in the Needs Improvement category based on our audit of 15 crawled pages.</p>
+              <p>The biggest risk to your business comes from severe performance issues. Your average Lighthouse performance score is exceptionally low at 19 out of 100, driven by slow page speeds, heavy unused code, and slow server response times that directly frustrate potential customers trying to view your services and contact pages.</p>
+              <p>Quick wins include implementing security headers like HSTS and optimizing your images and forms to instantly build visitor trust and improve accessibility and speed.</p>
+              <p>Addressing these critical and high priority items will significantly improve user engagement, lower bounce rates, and ensure your site converts more traffic into actual business inquiries.</p>
+          </div>
+  </section>
+  
+    <section class="card stack">
+    <h2>Score breakdown</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Category</th><th>Score</th><th style="width:30%"></th><th>Weight</th><th>Issues</th><th>Lighthouse</th><th>Note</th></tr></thead>
+      <tbody>
+                              <tr>
+          <td>Technical SEO</td>
+          <td class="num band-good"><strong>86</strong></td>
+          <td><div class="bar"><span class="bg-good" style="width: 86%"></span></div></td>
+          <td class="num">30%</td>
+          <td class="num">4</td>
+          <td class="num">–</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>On-Page SEO</td>
+          <td class="num band-good"><strong>79</strong></td>
+          <td><div class="bar"><span class="bg-good" style="width: 79%"></span></div></td>
+          <td class="num">20%</td>
+          <td class="num">10</td>
+          <td class="num">–</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>Performance</td>
+          <td class="num band-poor"><strong>19</strong></td>
+          <td><div class="bar"><span class="bg-poor" style="width: 19%"></span></div></td>
+          <td class="num">25%</td>
+          <td class="num">16</td>
+          <td class="num">20.3</td>
+          <td class="muted small">
+             Capped at 69 (critical issue)
+                      </td>
+        </tr>
+                                      <tr>
+          <td>Security</td>
+          <td class="num band-good"><strong>82</strong></td>
+          <td><div class="bar"><span class="bg-good" style="width: 82%"></span></div></td>
+          <td class="num">15%</td>
+          <td class="num">6</td>
+          <td class="num">–</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>Accessibility</td>
+          <td class="num band-good"><strong>80</strong></td>
+          <td><div class="bar"><span class="bg-good" style="width: 80%"></span></div></td>
+          <td class="num">10%</td>
+          <td class="num">4</td>
+          <td class="num">82.8</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                    </tbody>
+    </table></div>
+    <p class="muted small">Grades: 90–100 Excellent · 75–89 Good · 50–74 Needs Improvement · 0–49 Poor. The health score is the weighted average of measured categories.</p>
+  </section>
+  
+    <section class="card stack">
+    <h2>Prioritised action plan</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Priority</th><th>When</th><th>Action</th><th>Effort</th></tr></thead>
+      <tbody>
+              <tr>
+          <td class="num">1</td>
+          <td><span class="pill critical">Critical</span></td>
+          <td style="white-space:nowrap">Fix immediately</td>
+          <td><strong>Resolve: Low Lighthouse performance score</strong><div class="muted small">Fixing your overall Lighthouse performance score is critical to retaining visitors and improving user experience across all devices.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">2</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Unused CSS</strong><div class="muted small">Eliminating unused CSS will significantly reduce page weight and load times for your customers.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">3</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Images not optimised</strong><div class="muted small">Optimizing and compressing images removes heavy files, speeding up page rendering and reducing bandwidth usage.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">4</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Slow server response (TTFB)</strong><div class="muted small">Improving server response times ensures your pages start loading instantly for prospective clients.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">5</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Eliminate render-blocking resources</strong><div class="muted small">Removing render-blocking resources lets browsers display your visual content much faster.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">6</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Speed up the largest contentful paint</strong><div class="muted small">Speeding up the Largest Contentful Paint directly improves how fast main page content appears to users.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">7</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Layout shifts (CLS)</strong><div class="muted small">Fixing layout shifts prevents frustrating page jumps while visitors are reading or interacting with your content.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">8</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Form controls without labels</strong><div class="muted small">Adding labels to form controls ensures all visitors can successfully fill out your forms and contact your business.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">9</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Unused JavaScript</strong><div class="muted small">Removing unused JavaScript frees up browser processing power and speeds up page execution.</div></td>
+          <td>High</td>
+        </tr>
+              <tr>
+          <td class="num">10</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: High Total Blocking Time (TBT)</strong><div class="muted small">Lowering Total Blocking Time makes your website feel much more responsive to user clicks and taps.</div></td>
+          <td>High</td>
+        </tr>
+              <tr>
+          <td class="num">11</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: HSTS header missing or weak</strong><div class="muted small">Adding missing security headers like HSTS protects your visitors and builds trust in your brand&#039;s digital presence.</div></td>
+          <td>Low</td>
+        </tr>
+              <tr>
+          <td class="num">12</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Slow Speed Index</strong><div class="muted small">Improving the Speed Index ensures that the visual parts of your pages render quickly in front of your audience.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">13</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Slow-loading pages</strong><div class="muted small">Found 15 occurrences (100% of checked items).</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">14</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Slow First Contentful Paint (FCP)</strong><div class="muted small">Found 3 occurrences (100% of checked items).</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">15</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Low accessibility score</strong><div class="muted small">Found 3 occurrences (100% of checked items).</div></td>
+          <td>Medium</td>
+        </tr>
+            </tbody>
+    </table></div>
+  </section>
+  
+  <section class="card stack" id="issues">
+    <div class="head" style="align-items:center">
+      <h2>Issues &amp; recommendations <span class="muted num" id="issue-count">(40)</span></h2>
+      <div class="no-print">
+        <button type="button" class="btn-link" id="expand-all">Expand all</button>
+        <button type="button" class="btn-link" id="collapse-all">Collapse all</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="issue-search" placeholder="Search issues or URLs…" aria-label="Search issues or URLs" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button type="button" class="chip" data-cat-filter="" aria-pressed="true">All</button>
+                              <button type="button" class="chip" data-cat-filter="technical" aria-pressed="false">Technical SEO</button>
+                                        <button type="button" class="chip" data-cat-filter="on_page" aria-pressed="false">On-Page SEO</button>
+                                        <button type="button" class="chip" data-cat-filter="performance" aria-pressed="false">Performance</button>
+                                        <button type="button" class="chip" data-cat-filter="security" aria-pressed="false">Security</button>
+                                        <button type="button" class="chip" data-cat-filter="accessibility" aria-pressed="false">Accessibility</button>
+                        </div>
+    </div>
+          <ul class="issues" id="issue-list">
+                  <li>
+            <details class="issue" data-category="performance" data-severity="critical">
+              <summary>
+                <span class="pill critical">critical</span>
+                <span>
+                  <span class="t">Low Lighthouse performance score</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>The lab performance score is 18/100 on the tested pages.</p>
+                <div class="fix"><strong>How to fix:</strong> Work through the performance opportunities, starting with the largest estimated savings.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (27/100)</li>
+                                              <li>https://consolidatedhunter.com/services/ (14/100)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (13/100)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Slow Largest Contentful Paint (LCP)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>LCP is 11686 ms (good is under 2500 ms). The main content appears late.</p>
+                <div class="fix"><strong>How to fix:</strong> Optimise the LCP element: preload the hero image, serve it as WebP/AVIF at the right size, cut server response time and remove render-blocking resources.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (10614ms)</li>
+                                              <li>https://consolidatedhunter.com/services/ (11686ms)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (11339ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Render-blocking CSS/JavaScript</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Resources block the first paint (estimated savings 4.4 s).</p>
+                <div class="fix"><strong>How to fix:</strong> Inline critical CSS, load the rest asynchronously, and add defer/async to non-critical scripts.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Slow server response (TTFB)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>The server takes too long to send the first byte.</p>
+                <div class="fix"><strong>How to fix:</strong> Add page/object caching, optimise database queries, use a CDN and host close to users.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">High Total Blocking Time (TBT)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>TBT is 4387 ms (good is under 200 ms). JavaScript blocks the main thread.</p>
+                <div class="fix"><strong>How to fix:</strong> Split and defer JavaScript, remove unused code and move heavy work off the main thread.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (3423ms)</li>
+                                              <li>https://consolidatedhunter.com/services/ (4387ms)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (2960ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Images not optimised</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Images could be compressed, resized or served in modern formats (estimated savings 2 s / 2104 KB).</p>
+                <div class="fix"><strong>How to fix:</strong> Serve WebP/AVIF, compress images, use srcset for responsive sizes and lazy-load offscreen images.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Unused CSS</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Stylesheets contain rules not used on the page (estimated savings 4.6 s / 510 KB).</p>
+                <div class="fix"><strong>How to fix:</strong> Purge unused CSS and split CSS per route.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Unused JavaScript</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Scripts ship code that is not executed on the page (estimated savings 2.5 s / 551 KB).</p>
+                <div class="fix"><strong>How to fix:</strong> Code-split bundles, lazy-load non-critical features and remove unused libraries.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Layout shifts (CLS)</span><br>
+                  <span class="muted small">Performance · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>CLS is 0.313 (good is under 0.1). Content jumps while loading.</p>
+                <div class="fix"><strong>How to fix:</strong> Set width/height on images and embeds, reserve space for ads/banners and avoid inserting content above existing content.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/services/ (0.265)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (0.313)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Form controls without labels</span><br>
+                  <span class="muted small">Accessibility · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Inputs, selects or buttons have no accessible name.</p>
+                <div class="fix"><strong>How to fix:</strong> Associate a &lt;label&gt; with every form control or use aria-label/aria-labelledby.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Insufficient color contrast</span><br>
+                  <span class="muted small">Accessibility · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Text does not meet WCAG AA contrast ratios (4.5:1 for normal text, 3:1 for large text).</p>
+                <div class="fix"><strong>How to fix:</strong> Darken text or lighten backgrounds until contrast meets WCAG AA.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Missing accessible names / document structure</span><br>
+                  <span class="muted small">Accessibility · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Links, buttons, frames or the document lack accessible names or language.</p>
+                <div class="fix"><strong>How to fix:</strong> Give links/buttons discernible text, frames titles, and set the html lang attribute.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Low accessibility score</span><br>
+                  <span class="muted small">Accessibility · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>The Lighthouse accessibility score is 83/100.</p>
+                <div class="fix"><strong>How to fix:</strong> Fix the listed accessibility violations, prioritising forms, contrast and keyboard access.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (83/100)</li>
+                                              <li>https://consolidatedhunter.com/services/ (80/100)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (85/100)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Content-Security-Policy missing</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>There is no CSP header, so the site has less protection against XSS and data injection.</p>
+                <div class="fix"><strong>How to fix:</strong> Define a Content-Security-Policy, starting in Report-Only mode, then enforce it.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Slow First Contentful Paint (FCP)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>FCP is 4130 ms (good is under 1800 ms).</p>
+                <div class="fix"><strong>How to fix:</strong> Reduce render-blocking CSS/JS, inline critical CSS and improve TTFB.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (4130ms)</li>
+                                              <li>https://consolidatedhunter.com/services/ (4088ms)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (4014ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">HSTS header missing or weak</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Strict-Transport-Security is missing or has a short max-age.</p>
+                <div class="fix"><strong>How to fix:</strong> Send &quot;Strict-Transport-Security: max-age=31536000; includeSubDomains&quot; on HTTPS responses.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Poor interactivity (INP, lab estimate)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Estimated INP is 2682 ms (good is under 200 ms), derived from TBT. Confirm with real-user data.</p>
+                <div class="fix"><strong>How to fix:</strong> Break up long tasks, reduce JavaScript execution and avoid heavy work in input handlers.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (2104ms)</li>
+                                              <li>https://consolidatedhunter.com/services/ (2682ms)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (1826ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Slow-loading pages</span><br>
+                  <span class="muted small">Performance · <span class="num">15</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages took more than 3000 ms to load during the crawl.</p>
+                <div class="fix"><strong>How to fix:</strong> Profile these pages: check heavy images, scripts and server response time.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (15)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/services/ (7183 ms)</li>
+                                              <li>https://consolidatedhunter.com/ (6568 ms)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ (6041 ms)</li>
+                                              <li>https://consolidatedhunter.com/about/ (5936 ms)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ (5740 ms)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ (5491 ms)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ (5427 ms)</li>
+                                              <li>https://consolidatedhunter.com/gogreen/ (5220 ms)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (5088 ms)</li>
+                                              <li>https://consolidatedhunter.com/faq/ (4934 ms)</li>
+                                              <li>https://consolidatedhunter.com/get-quote/ (4914 ms)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/ (4719 ms)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/ (4378 ms)</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/ (3237 ms)</li>
+                                              <li>https://consolidatedhunter.com/author/admin/ (3020 ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Slow Speed Index</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Speed Index is 14512 ms (good is under 3400 ms).</p>
+                <div class="fix"><strong>How to fix:</strong> Prioritise above-the-fold content and reduce blocking resources.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ (12428ms)</li>
+                                              <li>https://consolidatedhunter.com/services/ (14512ms)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (11414ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Heavy third-party code</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Third-party scripts block the main thread for 1052 ms.</p>
+                <div class="fix"><strong>How to fix:</strong> Audit tags and widgets, remove unused ones, and load the rest with async/defer or facades.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Missing H1 heading</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">10</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages without an H1 lack a clear primary heading for users and search engines.</p>
+                <div class="fix"><strong>How to fix:</strong> Add one H1 that describes the main topic of the page.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (10)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/</li>
+                                              <li>https://consolidatedhunter.com/get-quote/</li>
+                                              <li>https://consolidatedhunter.com/faq/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/</li>
+                                              <li>https://consolidatedhunter.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Thin content pages</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">9</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Indexable pages with fewer than 250 words of body text.</p>
+                <div class="fix"><strong>How to fix:</strong> Expand these pages with useful, unique content, merge them into stronger pages, or noindex them if they have no search value.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (9)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/author/admin/</li>
+                                              <li>https://consolidatedhunter.com/get-quote/</li>
+                                              <li>https://consolidatedhunter.com/faq/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                              <li>https://consolidatedhunter.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Broken external links</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">57</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Outbound links point to pages on other sites that no longer work.</p>
+                <div class="fix"><strong>How to fix:</strong> Replace or remove dead outbound links; they hurt user trust and waste crawl equity.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (57)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/about/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/about/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/services/ → http://www.residential.carrier.com/products/furnaces/gas/index.shtml (0)</li>
+                                              <li>https://consolidatedhunter.com/services/ → http://www.kohler.com/corporate/index.html (0)</li>
+                                              <li>https://consolidatedhunter.com/services/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/services/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/gogreen/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/gogreen/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/get-quote/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/get-quote/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/contact/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/contact/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/author/admin/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/author/admin/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ → https://proof.prestigeitsolutions.net/get-quote/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project1-detail-image-140175490.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project1-detail-image-72959041.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project1-detail-image-285652706.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ → https://proof.prestigeitsolutions.net/get-quote/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project3-detail-image-102200446.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project3-detail-image-242258890.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project3-detail-image-258507038.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://proof.prestigeitsolutions.net/get-quote/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project2-detail-97066739.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project2-detail-161997584.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/12/project2-detail-97066274.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ → https://proof.prestigeitsolutions.net/get-quote/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/06/project4-detail-image-1.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/06/project4-detail-image-2.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ → https://proof.prestigeitsolutions.net/wp-content/uploads/2015/06/project4-detail-image-3.jpg (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/ → https://proof.prestigeitsolutions.net/ (0)</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/ → https://proof.prestigeitsolutions.net/about/ (0)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://www.thespruce.com/reasons-your-thermostat-isnt-working-5214578 (402)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://www.thespruce.com/why-does-my-kitchen-sink-smell-like-sewage-4707719 (402)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://www.forbes.com/sites/forbesbusinesscouncil/2021/05/13/property-owners-hvac-preventative-maintenance-is-more-important-than-ever/?sh=50abb2e2f338 (403)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://www.houselogic.com/organize-maintain/home-maintenance-tips/plumbing-system-maintenance/ (403)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://www.thisoldhouse.com/plumbing/21164644/how-to-clear-any-clogged-drain (403)</li>
+                                              <li>https://consolidatedhunter.com/faq/ → https://www.angi.com/articles/shower-leaking-here-s-how-track-it-down.htm (403)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ → https://themeforest.net/item/avada-responsive-multipurpose-theme/2833226 (403)</li>
+                                              <li>https://consolidatedhunter.com/gogreen/ → http://www.irs.gov/newsroom/article/0,,id=209564,00.html (404)</li>
+                                          </ul>
+                                          <span class="muted small">Showing 56 of 57. The CSV export has the full list.</span>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Missing meta description</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">4</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Without a meta description, search engines generate a snippet that may not encourage clicks.</p>
+                <div class="fix"><strong>How to fix:</strong> Write a compelling, unique meta description of 70-160 characters for each page.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (4)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/author/admin/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Large image files</span><br>
+                  <span class="muted small">Performance · <span class="num">14</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Images heavier than 200 KB were found.</p>
+                <div class="fix"><strong>How to fix:</strong> Resize to display dimensions and compress; aim for under 200 KB per image.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (14)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/08/296.jpg (494 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2017/01/project4-featured-construction.jpg (212 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/08/917.jpg (205 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/10/HUNTER195.jpg (268 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/10/HUNTER196.jpg (256 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/10/HUNTER61.jpg (244 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/10/HUNTER202.jpg (223 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/10/HUNTER39.jpg (204 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2015/12/project3-featured-189023420.jpg (278 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2015/12/project2-featured-15013609.jpg (233 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/08/332.jpg (234 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/08/338.jpg (275 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/08/303.jpg (201 KB)</li>
+                                              <li>https://consolidatedhunter.com/wp-content/uploads/2019/10/HUNTER127.jpg (288 KB)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Orphan pages</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages listed in the sitemap that no crawled page links to. Users and crawlers struggle to discover them.</p>
+                <div class="fix"><strong>How to fix:</strong> Link to these pages from relevant pages/navigation, or remove them from the sitemap if they are obsolete.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Broken heading hierarchy</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">15</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Heading levels are skipped (e.g. H2 followed by H4), which hurts structure and accessibility.</p>
+                <div class="fix"><strong>How to fix:</strong> Nest headings sequentially (H1 &gt; H2 &gt; H3) without skipping levels.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (15)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/author/admin/</li>
+                                              <li>https://consolidatedhunter.com/get-quote/</li>
+                                              <li>https://consolidatedhunter.com/faq/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/about/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/</li>
+                                              <li>https://consolidatedhunter.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Referrer-Policy missing</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Full URLs may leak to third parties via the Referer header.</p>
+                <div class="fix"><strong>How to fix:</strong> Send &quot;Referrer-Policy: strict-origin-when-cross-origin&quot;.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">No structured data</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">15</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages have no Schema.org markup, missing rich-result opportunities.</p>
+                <div class="fix"><strong>How to fix:</strong> Add JSON-LD: Organization/LocalBusiness on the homepage, BreadcrumbList site-wide, and Article/Product/FAQPage where relevant.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (15)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/author/admin/</li>
+                                              <li>https://consolidatedhunter.com/get-quote/</li>
+                                              <li>https://consolidatedhunter.com/faq/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/about/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/</li>
+                                              <li>https://consolidatedhunter.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Server software version exposed</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Headers reveal server/framework versions (PHP/8.1.34), helping attackers target known vulnerabilities.</p>
+                <div class="fix"><strong>How to fix:</strong> Hide version numbers in the Server and X-Powered-By headers.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Inefficient cache policy</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Static assets are served with short cache lifetimes.</p>
+                <div class="fix"><strong>How to fix:</strong> Serve fingerprinted static assets with Cache-Control: public, max-age=31536000, immutable.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Title too long</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">15</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Titles longer than 60 characters are usually truncated in search results.</p>
+                <div class="fix"><strong>How to fix:</strong> Shorten titles to about 60 characters and put the most important words first.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (15)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/ (72 chars)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/ (69 chars)</li>
+                                              <li>https://consolidatedhunter.com/author/admin/ (63 chars)</li>
+                                              <li>https://consolidatedhunter.com/get-quote/ (67 chars)</li>
+                                              <li>https://consolidatedhunter.com/faq/ (84 chars)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ (77 chars)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (68 chars)</li>
+                                              <li>https://consolidatedhunter.com/services/ (66 chars)</li>
+                                              <li>https://consolidatedhunter.com/about/ (63 chars)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/ (68 chars)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ (80 chars)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ (80 chars)</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/ (64 chars)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ (73 chars)</li>
+                                              <li>https://consolidatedhunter.com/ (113 chars)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Missing Twitter/X card tags</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">15</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages lack twitter:card metadata.</p>
+                <div class="fix"><strong>How to fix:</strong> Add &lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt; (title/description/image fall back to Open Graph).</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (15)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/author/admin/</li>
+                                              <li>https://consolidatedhunter.com/get-quote/</li>
+                                              <li>https://consolidatedhunter.com/faq/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/</li>
+                                              <li>https://consolidatedhunter.com/contact/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/about/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/</li>
+                                              <li>https://consolidatedhunter.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">X-Content-Type-Options missing</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Browsers may MIME-sniff responses.</p>
+                <div class="fix"><strong>How to fix:</strong> Send &quot;X-Content-Type-Options: nosniff&quot;.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Clickjacking protection missing</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Neither X-Frame-Options nor CSP frame-ancestors is set.</p>
+                <div class="fix"><strong>How to fix:</strong> Send &quot;X-Frame-Options: SAMEORIGIN&quot; or CSP &quot;frame-ancestors &#039;self&#039;&quot;.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Meta description too long</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">10</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Descriptions over 160 characters are truncated in results.</p>
+                <div class="fix"><strong>How to fix:</strong> Trim descriptions to about 160 characters with the key message first.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (10)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/</li>
+                                              <li>https://consolidatedhunter.com/get-quote/</li>
+                                              <li>https://consolidatedhunter.com/faq/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/</li>
+                                              <li>https://consolidatedhunter.com/services/</li>
+                                              <li>https://consolidatedhunter.com/about/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/</li>
+                                              <li>https://consolidatedhunter.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Images with empty ALT text</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">91</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Images have alt=&quot;&quot;. This is correct for decorative images but a missed opportunity for meaningful ones.</p>
+                <div class="fix"><strong>How to fix:</strong> Review these images and describe the ones that convey information.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (91)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/gogreen/ (16 images)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/ (3 images)</li>
+                                              <li>https://consolidatedhunter.com/author/admin/ (2 images)</li>
+                                              <li>https://consolidatedhunter.com/get-quote/ (1 images)</li>
+                                              <li>https://consolidatedhunter.com/faq/ (1 images)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/ (4 images)</li>
+                                              <li>https://consolidatedhunter.com/contact/ (1 images)</li>
+                                              <li>https://consolidatedhunter.com/services/ (13 images)</li>
+                                              <li>https://consolidatedhunter.com/about/ (17 images)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/ (3 images)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/ (4 images)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/ (4 images)</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/ (2 images)</li>
+                                              <li>https://consolidatedhunter.com/portfolio-items/maine-modernity/ (4 images)</li>
+                                              <li>https://consolidatedhunter.com/ (16 images)</li>
+                                          </ul>
+                                          <span class="muted small">Showing 15 of 91. The CSV export has the full list.</span>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Incomplete Open Graph tags</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">5</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages miss og:title, og:description or og:image, so social shares look poor.</p>
+                <div class="fix"><strong>How to fix:</strong> Add og:title, og:description and a 1200x630 og:image to every page.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (5)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/ (missing: og:description)</li>
+                                              <li>https://consolidatedhunter.com/author/admin/ (missing: og:description)</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/ (missing: og:description)</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/ (missing: og:description)</li>
+                                              <li>https://consolidatedhunter.com/ (missing: og:title)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Missing canonical tag</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">4</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Indexable pages without rel=&quot;canonical&quot;. Search engines must guess the preferred URL when duplicates exist.</p>
+                <div class="fix"><strong>How to fix:</strong> Add a self-referencing &lt;link rel=&quot;canonical&quot;&gt; to every indexable page.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (4)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/author/admin/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                              <li>https://consolidatedhunter.com/author/sam-mi/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">URLs contain underscores</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Search engines treat hyphens, not underscores, as word separators.</p>
+                <div class="fix"><strong>How to fix:</strong> Use hyphens in new URLs; only change existing ones (with 301 redirects) if worthwhile.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://consolidatedhunter.com/portfolio_category/residential/</li>
+                                              <li>https://consolidatedhunter.com/portfolio_category/commercial/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+              </ul>
+      <p class="empty" id="no-match" hidden>No issues match these filters.</p>
+      </section>
+
+    <section class="card stack">
+    <h2>Lighthouse lab data <span class="muted small">(mobile)</span></h2>
+    <div class="tbl"><table>
+      <thead><tr><th>URL</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>FCP</th><th>LCP</th><th>CLS</th><th>TBT</th><th>INP*</th><th>SI</th></tr></thead>
+      <tbody>
+              <tr>
+          <td class="url">https://consolidatedhunter.com/</td>
+                                    <td class="num band-poor"><strong>27</strong></td>
+                          <td class="num band-good"><strong>83</strong></td>
+                          <td class="num band-ex"><strong>93</strong></td>
+                          <td class="num band-ex"><strong>92</strong></td>
+                        <td class="num">4.1 s</td>
+            <td class="num">10.6 s</td>
+            <td class="num">0.062</td>
+            <td class="num">3423 ms</td>
+            <td class="num">2104 ms</td>
+            <td class="num">12.4 s</td>
+                  </tr>
+              <tr>
+          <td class="url">https://consolidatedhunter.com/services/</td>
+                                    <td class="num band-poor"><strong>14</strong></td>
+                          <td class="num band-good"><strong>80</strong></td>
+                          <td class="num band-ex"><strong>93</strong></td>
+                          <td class="num band-ex"><strong>92</strong></td>
+                        <td class="num">4.1 s</td>
+            <td class="num">11.7 s</td>
+            <td class="num">0.265</td>
+            <td class="num">4387 ms</td>
+            <td class="num">2682 ms</td>
+            <td class="num">14.5 s</td>
+                  </tr>
+              <tr>
+          <td class="url">https://consolidatedhunter.com/contact/</td>
+                                    <td class="num band-poor"><strong>13</strong></td>
+                          <td class="num band-good"><strong>85</strong></td>
+                          <td class="num band-ex"><strong>93</strong></td>
+                          <td class="num band-ex"><strong>92</strong></td>
+                        <td class="num">4.0 s</td>
+            <td class="num">11.3 s</td>
+            <td class="num">0.313</td>
+            <td class="num">2960 ms</td>
+            <td class="num">1826 ms</td>
+            <td class="num">11.4 s</td>
+                  </tr>
+            </tbody>
+    </table></div>
+    <p class="muted small">* INP is estimated from Total Blocking Time. Real INP needs field data from real visitors.</p>
+  </section>
+  
+      <section class="card stack" id="aeo">
+    <div class="aeo-head">
+      <div class="gauge">
+        <svg viewBox="0 0 100 100" role="img" aria-label="AI Answer Readiness: 69">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                      <circle class="stroke-ni" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                    stroke-dasharray="182.09 263.89" transform="rotate(-90 50 50)"></circle>
+                    <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-ni" style="fill: currentColor">69</text>
+        </svg>
+        <span class="small band-ni">Needs Improvement</span>
+      </div>
+      <div class="stack" style="gap:6px">
+        <h2>AI Answer Readiness (AEO)</h2>
+        <p class="muted">How easily AI assistants and answer engines (ChatGPT, Google AI Overviews, Perplexity, Copilot) can reach, understand and quote this site.</p>
+        <p class="small muted"><strong>Separate score</strong>: not included in the Health score above.</p>
+                  <p class="essentials"><strong>Missing essentials:</strong> business identity data. The score cannot reach "Good" until these are in place.</p>
+              </div>
+    </div>
+
+                <div class="kv">
+        <div><span>AI answer engines allowed</span><span class="num ok">8 of 8</span></div>
+        <div><span>AI training crawlers allowed</span><span class="num">6 of 6</span></div>
+        <div><span>Question-style headings</span><span class="num">9 on 9 pages</span></div>
+        <div><span>Pages with FAQ structured data</span><span class="num">0</span></div>
+        <div><span>Business identity data</span><span class="bad">Missing</span></div>
+        <div><span>Linked business profiles</span><span class="num">0</span></div>
+        <div><span>llms.txt</span><span class="muted">Not found</span></div>
+        <div><span>Content without JavaScript</span><span class="muted small">Checked</span></div>
+      </div>
+      
+              <div class="tbl"><table>
+          <thead><tr><th>AI crawler</th><th>Used by</th><th>Purpose</th><th>Access</th></tr></thead>
+          <tbody>
+                      <tr>
+              <td class="mono">OAI-SearchBot</td>
+              <td>OpenAI (ChatGPT search)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">ChatGPT-User</td>
+              <td>OpenAI (ChatGPT browsing)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">PerplexityBot</td>
+              <td>Perplexity</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Perplexity-User</td>
+              <td>Perplexity (user requests)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Claude-SearchBot</td>
+              <td>Anthropic (Claude search)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Claude-User</td>
+              <td>Anthropic (Claude user requests)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Bingbot</td>
+              <td>Microsoft (Bing, Copilot)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Googlebot</td>
+              <td>Google (Search, AI Overviews)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">GPTBot</td>
+              <td>OpenAI</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">ClaudeBot</td>
+              <td>Anthropic</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Google-Extended</td>
+              <td>Google (Gemini)</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Applebot-Extended</td>
+              <td>Apple</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">CCBot</td>
+              <td>Common Crawl</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Meta-ExternalAgent</td>
+              <td>Meta</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                    </tbody>
+        </table></div>
+      
+      <h3>AEO issues <span class="muted num">(3)</span></h3>
+              <ul class="issues">
+                      <li>
+              <details class="issue aeo-issue">
+                <summary>
+                  <span class="pill high">high</span>
+                  <span><span class="t">No business identity structured data</span><br><span class="muted small"><span class="num">1</span> affected</span></span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </summary>
+                <div class="body">
+                  <p>No page describes the business with Organization or LocalBusiness structured data (name, address, phone, area served). AI assistants rely on it to identify the business and recommend it for local questions.</p>
+                  <div class="fix"><strong>How to fix:</strong> Add Organization or the most specific LocalBusiness type (e.g. Plumber) to the homepage with name, address, phone, opening hours and areas served.</div>
+                                      <ul class="urls">
+                      <li>https://consolidatedhunter.com/</li>                    </ul>
+                                  </div>
+              </details>
+            </li>
+                      <li>
+              <details class="issue aeo-issue">
+                <summary>
+                  <span class="pill low">low</span>
+                  <span><span class="t">Questions without a short, direct answer</span><br><span class="muted small"><span class="num">9</span> affected</span></span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </summary>
+                <div class="body">
+                  <p>These question headings are not followed by a concise answer (at most 90 words) in the first paragraph. Answer engines prefer content that answers first and explains after.</p>
+                  <div class="fix"><strong>How to fix:</strong> Start the text under each question with a 1-3 sentence answer, then add detail, lists or examples below it.</div>
+                                      <ul class="urls">
+                      <li>https://consolidatedhunter.com/gogreen/: &quot;Do You Have A Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/faq/: &quot;Do You Have A Construction Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/portfolio-items/blue-concrete-house/: &quot;Do You Have A Construction Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/services/: &quot;Do You Have A Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/about/: &quot;Do You Have A Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/portfolio-items/florida-heath-facility/: &quot;Do You Have A Construction Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/portfolio-items/exclusive-urban-living/: &quot;Do You Have A Construction Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/portfolio-items/maine-modernity/: &quot;Do You Have A Construction Project We Can Help With?&quot; (no answer text found)</li><li>https://consolidatedhunter.com/: &quot;Do You Have A Project We Can Help With?&quot; (no answer text found)</li>                    </ul>
+                                  </div>
+              </details>
+            </li>
+                      <li>
+              <details class="issue aeo-issue">
+                <summary>
+                  <span class="pill low">low</span>
+                  <span><span class="t">No llms.txt file</span><br><span class="muted small"><span class="num">1</span> affected</span></span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </summary>
+                <div class="body">
+                  <p>The site has no /llms.txt, an emerging plain-text guide that points AI tools to a site&#039;s most important pages. Support from AI providers is still limited, so this is a low-priority improvement.</p>
+                  <div class="fix"><strong>How to fix:</strong> Publish /llms.txt with a one-paragraph description of the business and links to the key service, pricing, FAQ and contact pages.</div>
+                                      <ul class="urls">
+                      <li>https://consolidatedhunter.com/llms.txt</li>                    </ul>
+                                  </div>
+              </details>
+            </li>
+                  </ul>
+            </section>
+  
+  
+    <section class="card stack" id="keywords">
+    <div class="stack" style="gap:6px">
+      <h2>Keyword suggestions (AI search &amp; AEO)</h2>
+      <p class="muted">Keyword and question ideas based on the services found on the site and its location. No search-volume data.</p>
+    </div>
+    <div class="kw-lock">
+      <div class="kw-blur stack" aria-hidden="true">
+        <div class="chips">
+          <span class="chip" aria-pressed="true">All</span><span class="chip">Questions</span><span class="chip">Local</span><span class="chip">Buying intent</span><span class="chip">Brand</span>
+        </div>
+        <div class="tbl"><table>
+          <thead><tr><th>Keyword / question</th><th>Type</th><th>Topic</th></tr></thead>
+          <tbody>
+                      <tr><td>Lorem ipsum dolor sit amet consectetur adipiscing</td><td>Question</td><td>Lorem ipsum</td></tr>
+                      <tr><td>Sed do eiusmod tempor incididunt ut labore</td><td>Question</td><td>Lorem ipsum</td></tr>
+                      <tr><td>Ut enim ad minim veniam quis</td><td>Local</td><td>Dolor sit amet</td></tr>
+                      <tr><td>Nostrud exercitation ullamco</td><td>Buying intent</td><td>Dolor sit amet</td></tr>
+                      <tr><td>Duis aute irure dolor in reprehenderit voluptate</td><td>Question</td><td>Consectetur</td></tr>
+                      <tr><td>Excepteur sint occaecat cupidatat non</td><td>Local</td><td>Consectetur</td></tr>
+                      <tr><td>Sunt in culpa qui officia deserunt</td><td>Buying intent</td><td>Adipiscing elit</td></tr>
+                      <tr><td>Mollit anim id est laborum sed ut perspiciatis</td><td>Question</td><td>Adipiscing elit</td></tr>
+                      <tr><td>Nemo enim ipsam voluptatem quia</td><td>Local</td><td>Tempor incididunt</td></tr>
+                      <tr><td>Neque porro quisquam est qui dolorem</td><td>Brand</td><td>Tempor incididunt</td></tr>
+                    </tbody>
+        </table></div>
+      </div>
+      <div class="kw-cta">
+        <div class="box">
+          <span class="lock" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <span class="tag">Premium insight</span>
+          <h3><span class="num">30</span> keyword ideas are ready for this site </h3>
+          <p class="muted">Keyword and question ideas built around your services and location, written the way people search on Google and ask AI assistants.</p>
+          <ul class="perks">
+            <li>Question-style keyword ideas for each service you offer</li>
+            <li>Local and buying-intent keywords for your area</li>
+            <li>Content ideas to get quoted by AI assistants</li>
+          </ul>
+          <p><strong>Contact us to unlock your full keyword report.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+        <section class="card stack">
+      <h2>Security checks</h2>
+                  <div class="kv">
+        <div><span>Valid HTTPS certificate</span><span class="ok">Yes</span></div>
+        <div><span>HTTP redirects to HTTPS</span><span class="ok">Yes</span></div>
+                              <div><span>Certificate days left</span><span class="num ok">76</span></div>
+                          <div><span>Legacy TLS 1.0/1.1 off</span><span class="ok">Yes</span></div>
+        <div><span>HSTS</span><span class="bad">No</span></div>
+        <div><span>Content-Security-Policy</span><span class="bad">No</span></div>
+        <div><span>Clickjacking protection</span><span class="bad">No</span></div>
+        <div><span>X-Content-Type-Options</span><span class="bad">No</span></div>
+        <div><span>Referrer-Policy</span><span class="bad">No</span></div>
+        <div><span>Permissions-Policy</span><span class="bad">No</span></div>
+      </div>
+          </section>
+    
+    <section class="card stack">
+      <h2>Crawl overview</h2>
+      <div class="kv">
+                  <div><span>HTTP 200</span><span class="num">15 pages</span></div>
+                <div><span>robots.txt</span><span class="ok">Found</span></div>
+        <div><span>XML sitemap</span>
+                      <span class="ok num">Found (15 URLs)</span>
+                  </div>
+      </div>
+            <h3>Structured data</h3>
+              <p class="muted small">No structured data detected.</p>
+          </section>
+  </div>
+
+  <footer>
+    Audit 51550a7f-6d1f-4d6c-a76c-067aa7170163 · Report exported December 17, 2026, 12:31 PM
+  </footer>
+</div>
+
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Theme toggle (remembered per browser when storage is available).
+  var toggle = document.getElementById('theme-toggle');
+  try { var saved = localStorage.getItem('audit-report-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('audit-report-theme', next); } catch (e) {}
+    });
+  }
+
+  // Issue filters: category chips, severity tiles, free-text search.
+  var issues = Array.prototype.slice.call(document.querySelectorAll('#issue-list .issue'));
+  if (!issues.length) return;
+  var state = { cat: '', sev: '', q: '' };
+  var count = document.getElementById('issue-count');
+  var noMatch = document.getElementById('no-match');
+  issues.forEach(function (d) { d._text = d.textContent.toLowerCase(); });
+
+  function apply() {
+    var shown = 0;
+    issues.forEach(function (d) {
+      var ok = (!state.cat || d.dataset.category === state.cat) &&
+               (!state.sev || d.dataset.severity === state.sev) &&
+               (!state.q || d._text.indexOf(state.q) !== -1);
+      d.parentElement.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = '(' + shown + (shown !== issues.length ? ' of ' + issues.length : '') + ')';
+    noMatch.hidden = shown !== 0;
+  }
+
+  document.querySelectorAll('[data-cat-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cat = b.dataset.catFilter;
+      document.querySelectorAll('[data-cat-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
+  });
+  document.querySelectorAll('[data-sev-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.sev = state.sev === b.dataset.sevFilter ? '' : b.dataset.sevFilter;
+      document.querySelectorAll('[data-sev-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.sevFilter === state.sev)); });
+      apply();
+      document.getElementById('issues').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  var search = document.getElementById('issue-search');
+  search.addEventListener('input', function () { state.q = search.value.trim().toLowerCase(); apply(); });
+
+  function setAll(open) { issues.forEach(function (d) { if (!d.parentElement.hidden) d.open = open; }); }
+  document.getElementById('expand-all').addEventListener('click', function () { setAll(true); });
+  document.getElementById('collapse-all').addEventListener('click', function () { setAll(false); });
+
+  // Printing shows every issue expanded.
+  var allDetails = Array.prototype.slice.call(document.querySelectorAll('details.issue'));
+  var printOpen = [];
+  window.addEventListener('beforeprint', function () { printOpen = allDetails.map(function (d) { return d.open; }); allDetails.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { allDetails.forEach(function (d, i) { d.open = printOpen[i]; }); });
+})();
+</script>
+
+</body>
+</html>
