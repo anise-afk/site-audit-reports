@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Website Audit Report">
+<title>Website Audit – sunriseplumbingheatingcooling.com</title>
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --surface-2: #f0f3f7; --fg: #172030; --muted: #5d6a7c; --line: #dfe4eb;
+  --accent: #4f46e5; --accent-fg: #ffffff;
+  --ex: #16a34a; --good: #65a30d; --ni: #d97706; --poor: #dc2626; --na: #94a3b8;
+  --crit-bg: #fde8e8; --crit-fg: #b42318; --high-bg: #ffefe0; --high-fg: #b54708;
+  --med-bg: #fef6d3; --med-fg: #8a6300; --low-bg: #e6eefc; --low-fg: #1d4ed8;
+  --ok: #15803d; --bad: #b42318;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131a; --surface: #161d27; --surface-2: #1d2532; --fg: #e5eaf1; --muted: #9aa6b6; --line: #2b3544;
+    --accent: #8b85ff; --accent-fg: #0e131a;
+    --crit-bg: #3b1619; --crit-fg: #ff9e96; --high-bg: #3a2412; --high-fg: #ffba78;
+    --med-bg: #342b0d; --med-fg: #efcd5c; --low-bg: #182a4a; --low-fg: #93b6ff;
+    --ok: #4ade80; --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131a; --surface: #161d27; --surface-2: #1d2532; --fg: #e5eaf1; --muted: #9aa6b6; --line: #2b3544;
+  --accent: #8b85ff; --accent-fg: #0e131a;
+  --crit-bg: #3b1619; --crit-fg: #ff9e96; --high-bg: #3a2412; --high-fg: #ffba78;
+  --med-bg: #342b0d; --med-fg: #efcd5c; --low-bg: #182a4a; --low-fg: #93b6ff;
+  --ok: #4ade80; --bad: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 1.85rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: 0.85em; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: flex-end; }
+.head .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.88rem; color: var(--muted); }
+.theme-toggle { font: inherit; font-size: 0.82rem; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
+/* Gauges */
+.gauges { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.gauge { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.gauge svg { width: 104px; height: 104px; }
+.gauge.big svg { width: 140px; height: 140px; }
+.gauge .track { stroke: var(--surface-2); }
+.gauge .val { font: 700 26px var(--font); fill: var(--fg); }
+.gauge.big .val { font-size: 30px; }
+.gauge .lbl { font-weight: 600; }
+.band-ex { color: var(--ex); } .band-good { color: var(--good); } .band-ni { color: var(--ni); } .band-poor { color: var(--poor); } .band-na { color: var(--na); }
+.stroke-ex { stroke: var(--ex); } .stroke-good { stroke: var(--good); } .stroke-ni { stroke: var(--ni); } .stroke-poor { stroke: var(--poor); } .stroke-na { stroke: var(--na); }
+
+/* Severity */
+.sev-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sev-tile { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sev-tile:hover { border-color: var(--accent); }
+.sev-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.sev-tile .count { font-size: 1.6rem; font-weight: 700; }
+.pill { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.critical { background: var(--crit-bg); color: var(--crit-fg); }
+.pill.high { background: var(--high-bg); color: var(--high-fg); }
+.pill.medium { background: var(--med-bg); color: var(--med-fg); }
+.pill.low { background: var(--low-bg); color: var(--low-fg); }
+
+/* Tables */
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.url { max-width: 340px; word-break: break-all; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; min-width: 80px; }
+.bar > span { display: block; height: 100%; border-radius: 4px; }
+.bg-ex { background: var(--ex); } .bg-good { background: var(--good); } .bg-ni { background: var(--ni); } .bg-poor { background: var(--poor); } .bg-na { background: var(--na); }
+
+/* Summary */
+.summary { max-width: 75ch; display: flex; flex-direction: column; gap: 10px; }
+
+/* Issues */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar input[type="search"] { flex: 1 1 220px; min-width: 0; font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.82rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-link { font: inherit; font-size: 0.82rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 4px; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.issues { list-style: none; margin: 0; padding: 0; }
+.issue { border-top: 1px solid var(--line); }
+.issue:first-child { border-top: 0; }
+.issue summary { list-style: none; display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: start; padding: 14px 4px; cursor: pointer; }
+.issue summary::-webkit-details-marker { display: none; }
+.issue summary .t { font-weight: 600; }
+.issue summary .chev { color: var(--muted); transition: transform .15s; }
+.issue[open] summary .chev { transform: rotate(90deg); }
+.issue .body { padding: 0 4px 18px 108px; display: flex; flex-direction: column; gap: 10px; }
+.fix { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.urls { margin: 0; padding: 10px 12px 10px 28px; max-height: 260px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font: 0.8rem/1.6 var(--mono); color: var(--muted); word-break: break-all; }
+.empty { padding: 24px 4px; color: var(--muted); }
+
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; }
+.kv div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+.ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+.aeo-head { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.aeo-head .stack { flex: 1 1 260px; min-width: 0; }
+.essentials { margin: 4px 0 0; font-size: 0.9rem; color: var(--fg); background: var(--high-bg); border-left: 3px solid var(--high-fg);
+  border-radius: 0 8px 8px 0; padding: 8px 12px; }
+.essentials strong { color: var(--high-fg); }
+.cert-alert { background: var(--crit-bg); color: var(--fg); border-left: 3px solid var(--bad); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 4px; }
+.cert-alert strong { color: var(--crit-fg); }
+.cert-names { color: var(--muted); font-size: 0.85rem; word-break: break-word; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+.intro-note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0;
+  padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; font-size: 1.02rem; line-height: 1.55; }
+.intro-note p { margin: 0; }
+.intro-note p + p { color: var(--muted); }
+
+/* Keyword teaser: the blurred rows are fixed placeholder text, never real suggestions. */
+.kw-lock { position: relative; border-radius: 10px; overflow: hidden; }
+.kw-blur { filter: blur(5px); opacity: 0.75; user-select: none; pointer-events: none; }
+.kw-blur .chip { cursor: default; }
+.kw-cta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 35%, transparent), color-mix(in srgb, var(--surface) 70%, transparent)); }
+.kw-cta .box { max-width: 460px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px 22px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.kw-cta .lock { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; }
+.kw-cta h3 { margin: 0; font-size: 1.15rem; }
+.kw-cta p { margin: 0; }
+.kw-cta .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.kw-cta .perks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; text-align: left; }
+.kw-cta .perks li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+footer { color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+@media (max-width: 860px) {
+  .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gauge.big { grid-column: 1 / -1; }
+  .sev-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: 1fr; }
+  .issue summary { grid-template-columns: 1fr auto; }
+  .issue summary .pill { grid-column: 1 / -1; justify-self: start; }
+  .issue .body { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; font-size: 12px; }
+  .toolbar, .theme-toggle, .no-print { display: none !important; }
+  .card { break-inside: avoid; border-color: #ccc; }
+  .issue { break-inside: avoid; }
+  .urls { max-height: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="stack" style="gap:6px">
+      <span class="eyebrow">Website Audit Report</span>
+      <h1>sunriseplumbingheatingcooling.com</h1>
+      <div class="meta">
+        <span>https://sunriseplumbingheatingcooling.com/</span>
+        <span>December 17, 2026, 11:04 PM</span>        <span class="num">5 pages crawled</span>
+        <span>Lighthouse: Mobile</span>      </div>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button>
+  </header>
+
+  <section class="intro-note" aria-label="About this report">
+    <p>We reviewed <strong>sunriseplumbingheatingcooling.com</strong> and found several opportunities that may be affecting customer inquiries, visitor engagement and the overall user experience. This report sets out what we found and what to fix first.</p>
+    <p>We would be happy to walk you through our findings and recommendations.</p>
+  </section>
+
+    <section class="card" aria-label="Scores">
+    <div class="gauges">
+              <div class="gauge big">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Health: 76">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-good" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="200.56 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-good" style="fill: currentColor">76</text>
+          </svg>
+          <span class="lbl">Health</span>
+          <span class="small band-good">Good</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="SEO: 80">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-good" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="211.12 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-good" style="fill: currentColor">80</text>
+          </svg>
+          <span class="lbl">SEO</span>
+          <span class="small band-good">Good</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Performance: 51">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-ni" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="134.59 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-ni" style="fill: currentColor">51</text>
+          </svg>
+          <span class="lbl">Performance</span>
+          <span class="small band-ni">Needs Improvement</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Security: 95">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-ex" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="250.7 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-ex" style="fill: currentColor">95</text>
+          </svg>
+          <span class="lbl">Security</span>
+          <span class="small band-ex">Excellent</span>
+        </div>
+              <div class="gauge ">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Accessibility: 90">
+            <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                          <circle class="stroke-ex" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="237.5 263.89" transform="rotate(-90 50 50)"></circle>
+                        <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-ex" style="fill: currentColor">90</text>
+          </svg>
+          <span class="lbl">Accessibility</span>
+          <span class="small band-ex">Excellent</span>
+        </div>
+          </div>
+  </section>
+  
+  <section class="sev-row" aria-label="Issues by severity">
+          <button type="button" class="card sev-tile" data-sev-filter="critical" aria-pressed="false">
+        <span class="pill critical">critical</span>
+        <span class="count num">0</span>
+      </button>
+          <button type="button" class="card sev-tile" data-sev-filter="high" aria-pressed="false">
+        <span class="pill high">high</span>
+        <span class="count num">4</span>
+      </button>
+          <button type="button" class="card sev-tile" data-sev-filter="medium" aria-pressed="false">
+        <span class="pill medium">medium</span>
+        <span class="count num">14</span>
+      </button>
+          <button type="button" class="card sev-tile" data-sev-filter="low" aria-pressed="false">
+        <span class="pill low">low</span>
+        <span class="count num">9</span>
+      </button>
+      </section>
+
+    <section class="card stack">
+    <h2>Executive summary</h2>
+    <div class="summary">
+              <p>Your website, https://sunriseplumbingheatingcooling.com/, currently achieves an overall health score of 76, which places it at a Good grade based on our recent audit of 5 pages. While security and accessibility are performing well with scores of 95 and 90 respectively, the overall rating is weighed down by a lower performance score of 51.</p>
+              <p>The biggest risks to your business are related to page speed and technical setup. Specifically, high Total Blocking Time and slow Largest Contentful Paint times lead to a poor user experience, while duplicate content and missing canonical tags can confuse search engines trying to index your pages.</p>
+              <p>Quick wins involve updating your robots.txt to include a sitemap directive, adding canonical tags, and fixing missing alt text on your images. Addressing these technical gaps requires straightforward developer updates.</p>
+              <p>The expected benefit of addressing these issues is a faster, more reliable website that retains visitors longer, converts more traffic into customers, and ranks better in search engine results.</p>
+          </div>
+  </section>
+  
+    <section class="card stack">
+    <h2>Score breakdown</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Category</th><th>Score</th><th style="width:30%"></th><th>Weight</th><th>Issues</th><th>Lighthouse</th><th>Note</th></tr></thead>
+      <tbody>
+                              <tr>
+          <td>Technical SEO</td>
+          <td class="num band-good"><strong>78</strong></td>
+          <td><div class="bar"><span class="bg-good" style="width: 78%"></span></div></td>
+          <td class="num">30%</td>
+          <td class="num">5</td>
+          <td class="num">–</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>On-Page SEO</td>
+          <td class="num band-good"><strong>83</strong></td>
+          <td><div class="bar"><span class="bg-good" style="width: 83%"></span></div></td>
+          <td class="num">20%</td>
+          <td class="num">6</td>
+          <td class="num">–</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>Performance</td>
+          <td class="num band-ni"><strong>51</strong></td>
+          <td><div class="bar"><span class="bg-ni" style="width: 51%"></span></div></td>
+          <td class="num">25%</td>
+          <td class="num">10</td>
+          <td class="num">52.8</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>Security</td>
+          <td class="num band-ex"><strong>95</strong></td>
+          <td><div class="bar"><span class="bg-ex" style="width: 95%"></span></div></td>
+          <td class="num">15%</td>
+          <td class="num">3</td>
+          <td class="num">–</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                                      <tr>
+          <td>Accessibility</td>
+          <td class="num band-ex"><strong>90</strong></td>
+          <td><div class="bar"><span class="bg-ex" style="width: 90%"></span></div></td>
+          <td class="num">10%</td>
+          <td class="num">3</td>
+          <td class="num">92</td>
+          <td class="muted small">
+                      </td>
+        </tr>
+                    </tbody>
+    </table></div>
+    <p class="muted small">Grades: 90–100 Excellent · 75–89 Good · 50–74 Needs Improvement · 0–49 Poor. The health score is the weighted average of measured categories.</p>
+  </section>
+  
+    <section class="card stack">
+    <h2>Prioritised action plan</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Priority</th><th>When</th><th>Action</th><th>Effort</th></tr></thead>
+      <tbody>
+              <tr>
+          <td class="num">1</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Low Lighthouse performance score</strong><div class="muted small">Resolving low performance scores directly improves user retention and prevents visitors from bouncing before your content loads.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">2</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Speed up the largest contentful paint</strong><div class="muted small">Speeding up the largest contentful paint ensures your main visual content appears immediately, keeping potential customers engaged.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">3</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: High Total Blocking Time (TBT)</strong><div class="muted small">Reducing Total Blocking Time makes your web pages responsive right away when users try to interact with them.</div></td>
+          <td>High</td>
+        </tr>
+              <tr>
+          <td class="num">4</td>
+          <td><span class="pill high">High</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Duplicate content</strong><div class="muted small">Fixing duplicate content ensures search engines correctly index your unique pages without diluting your ranking power.</div></td>
+          <td>High</td>
+        </tr>
+              <tr>
+          <td class="num">5</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Slow Speed Index</strong><div class="muted small">Improving the Speed Index helps paint visible page content faster, enhancing the perceived speed of your site.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">6</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Missing accessible names / document structure</strong><div class="muted small">Ensuring document structure and accessible names helps all visitors navigate your site smoothly, including those using assistive tech.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">7</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Slow-loading pages</strong><div class="muted small">Fixing slow-loading pages prevents customer frustration and reduces bounce rates across key landing pages.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">8</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: ARIA attribute violations</strong><div class="muted small">Correcting ARIA attribute violations ensures reliable interactions for users relying on screen readers.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">9</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Make meta descriptions unique</strong><div class="muted small">Making meta descriptions unique encourages higher click-through rates from search engine results pages.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">10</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Make title tags unique</strong><div class="muted small">Giving every page a unique title tag helps search engines understand and display the correct context for your services.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">11</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Orphan pages</strong><div class="muted small">Connecting orphan pages into your main navigation ensures visitors and search crawlers can actually discover them.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">12</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Next 30 days</td>
+          <td><strong>Resolve: Images without text alternatives</strong><div class="muted small">Adding text alternatives to images ensures better accessibility compliance and helps search engines understand image content.</div></td>
+          <td>Medium</td>
+        </tr>
+              <tr>
+          <td class="num">13</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Ongoing improvements</td>
+          <td><strong>Resolve: Unused JavaScript</strong><div class="muted small">Found 3 occurrences (100% of checked items). Estimated savings: 0.2 s / 619 KB.</div></td>
+          <td>High</td>
+        </tr>
+              <tr>
+          <td class="num">14</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Ongoing improvements</td>
+          <td><strong>Resolve: Heavy third-party code</strong><div class="muted small">Found 3 occurrences (100% of checked items).</div></td>
+          <td>High</td>
+        </tr>
+              <tr>
+          <td class="num">15</td>
+          <td><span class="pill medium">Medium</span></td>
+          <td style="white-space:nowrap">Ongoing improvements</td>
+          <td><strong>Resolve: Poor interactivity (INP, lab estimate)</strong><div class="muted small">Found 3 occurrences (100% of checked items).</div></td>
+          <td>High</td>
+        </tr>
+            </tbody>
+    </table></div>
+  </section>
+  
+  <section class="card stack" id="issues">
+    <div class="head" style="align-items:center">
+      <h2>Issues &amp; recommendations <span class="muted num" id="issue-count">(27)</span></h2>
+      <div class="no-print">
+        <button type="button" class="btn-link" id="expand-all">Expand all</button>
+        <button type="button" class="btn-link" id="collapse-all">Collapse all</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="issue-search" placeholder="Search issues or URLs…" aria-label="Search issues or URLs" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button type="button" class="chip" data-cat-filter="" aria-pressed="true">All</button>
+                              <button type="button" class="chip" data-cat-filter="technical" aria-pressed="false">Technical SEO</button>
+                                        <button type="button" class="chip" data-cat-filter="on_page" aria-pressed="false">On-Page SEO</button>
+                                        <button type="button" class="chip" data-cat-filter="performance" aria-pressed="false">Performance</button>
+                                        <button type="button" class="chip" data-cat-filter="security" aria-pressed="false">Security</button>
+                                        <button type="button" class="chip" data-cat-filter="accessibility" aria-pressed="false">Accessibility</button>
+                        </div>
+    </div>
+          <ul class="issues" id="issue-list">
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Low Lighthouse performance score</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>The lab performance score is 58/100 on the tested pages.</p>
+                <div class="fix"><strong>How to fix:</strong> Work through the performance opportunities, starting with the largest estimated savings.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (38/100)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about (70/100)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact (65/100)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">High Total Blocking Time (TBT)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>TBT is 3783 ms (good is under 200 ms). JavaScript blocks the main thread.</p>
+                <div class="fix"><strong>How to fix:</strong> Split and defer JavaScript, remove unused code and move heavy work off the main thread.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (2700ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about (2631ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact (3783ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Duplicate content</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Groups of pages have identical body text.</p>
+                <div class="fix"><strong>How to fix:</strong> Consolidate duplicates with 301 redirects or canonical tags, or rewrite pages so each has unique content.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="high">
+              <summary>
+                <span class="pill high">high</span>
+                <span>
+                  <span class="t">Slow Largest Contentful Paint (LCP)</span><br>
+                  <span class="muted small">Performance · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>LCP is 6526 ms (good is under 2500 ms). The main content appears late.</p>
+                <div class="fix"><strong>How to fix:</strong> Optimise the LCP element: preload the hero image, serve it as WebP/AVIF at the right size, cut server response time and remove render-blocking resources.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (6526ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Missing accessible names / document structure</span><br>
+                  <span class="muted small">Accessibility · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Links, buttons, frames or the document lack accessible names or language.</p>
+                <div class="fix"><strong>How to fix:</strong> Give links/buttons discernible text, frames titles, and set the html lang attribute.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Poor interactivity (INP, lab estimate)</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Estimated INP is 2320 ms (good is under 200 ms), derived from TBT. Confirm with real-user data.</p>
+                <div class="fix"><strong>How to fix:</strong> Break up long tasks, reduce JavaScript execution and avoid heavy work in input handlers.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (1670ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about (1629ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact (2320ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Slow Speed Index</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Speed Index is 22483 ms (good is under 3400 ms).</p>
+                <div class="fix"><strong>How to fix:</strong> Prioritise above-the-fold content and reduce blocking resources.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (22483ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about (3520ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact (4570ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Heavy third-party code</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Third-party scripts block the main thread for 2889 ms.</p>
+                <div class="fix"><strong>How to fix:</strong> Audit tags and widgets, remove unused ones, and load the rest with async/defer or facades.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Unused JavaScript</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Scripts ship code that is not executed on the page (estimated savings 0.2 s / 619 KB).</p>
+                <div class="fix"><strong>How to fix:</strong> Code-split bundles, lazy-load non-critical features and remove unused libraries.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">ARIA attribute violations</span><br>
+                  <span class="muted small">Accessibility · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>ARIA roles/attributes are invalid or misused, confusing assistive technology.</p>
+                <div class="fix"><strong>How to fix:</strong> Use valid ARIA roles and attributes, and prefer native HTML elements where possible.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Slow-loading pages</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages took more than 3000 ms to load during the crawl.</p>
+                <div class="fix"><strong>How to fix:</strong> Profile these pages: check heavy images, scripts and server response time.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (5802 ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/services (3887 ms)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about (3671 ms)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Thin content pages</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Indexable pages with fewer than 250 words of body text.</p>
+                <div class="fix"><strong>How to fix:</strong> Expand these pages with useful, unique content, merge them into stronger pages, or noindex them if they have no search value.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/services</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Duplicate meta descriptions</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Several pages share the same meta description.</p>
+                <div class="fix"><strong>How to fix:</strong> Write a unique description for each page summarising its specific content.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Duplicate title tags</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Several pages share the same title, making it hard for search engines to tell them apart.</p>
+                <div class="fix"><strong>How to fix:</strong> Give every page a unique title that reflects its specific content.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="accessibility" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Images without text alternatives</span><br>
+                  <span class="muted small">Accessibility · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Images and image-like elements have no accessible text.</p>
+                <div class="fix"><strong>How to fix:</strong> Add alt text describing the image purpose; use alt=&quot;&quot; for decorative images.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Orphan pages</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages listed in the sitemap that no crawled page links to. Users and crawlers struggle to discover them.</p>
+                <div class="fix"><strong>How to fix:</strong> Link to these pages from relevant pages/navigation, or remove them from the sitemap if they are obsolete.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Images missing ALT attribute</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Images without an alt attribute are invisible to search engines and screen readers.</p>
+                <div class="fix"><strong>How to fix:</strong> Add descriptive alt text to meaningful images; use alt=&quot;&quot; only for purely decorative images.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (1 images)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products (1 images)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="medium">
+              <summary>
+                <span class="pill medium">medium</span>
+                <span>
+                  <span class="t">Large image files</span><br>
+                  <span class="muted small">Performance · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Images heavier than 200 KB were found.</p>
+                <div class="fix"><strong>How to fix:</strong> Resize to display dimensions and compress; aim for under 200 KB per image.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://img1.wsimg.com/isteam/ip/9675a0f3-97de-4d16-b1cd-d916e0c92a77/ceba47bb50b61bb0d94dc577bae581d1.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1535,m (300 KB)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Missing canonical tag</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">5</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Indexable pages without rel=&quot;canonical&quot;. Search engines must guess the preferred URL when duplicates exist.</p>
+                <div class="fix"><strong>How to fix:</strong> Add a self-referencing &lt;link rel=&quot;canonical&quot;&gt; to every indexable page.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (5)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/services</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Broken heading hierarchy</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">5</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Heading levels are skipped (e.g. H2 followed by H4), which hurts structure and accessibility.</p>
+                <div class="fix"><strong>How to fix:</strong> Nest headings sequentially (H1 &gt; H2 &gt; H3) without skipping levels.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (5)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/services</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Referrer-Policy missing</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Full URLs may leak to third parties via the Referer header.</p>
+                <div class="fix"><strong>How to fix:</strong> Send &quot;Referrer-Policy: strict-origin-when-cross-origin&quot;.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="technical" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">robots.txt has no Sitemap directive</span><br>
+                  <span class="muted small">Technical SEO · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>robots.txt does not reference your XML sitemap.</p>
+                <div class="fix"><strong>How to fix:</strong> Add &quot;Sitemap: https://your-domain/sitemap.xml&quot; to robots.txt.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (1)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/robots.txt</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">No structured data</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">5</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages have no Schema.org markup, missing rich-result opportunities.</p>
+                <div class="fix"><strong>How to fix:</strong> Add JSON-LD: Organization/LocalBusiness on the homepage, BreadcrumbList site-wide, and Article/Product/FAQPage where relevant.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (5)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/services</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Server software version exposed</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Headers reveal server/framework versions (DPS/2.0.0+sha-6bd5096), helping attackers target known vulnerabilities.</p>
+                <div class="fix"><strong>How to fix:</strong> Hide version numbers in the Server and X-Powered-By headers.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="performance" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Inefficient cache policy</span><br>
+                  <span class="muted small">Performance · <span class="num">3</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Static assets are served with short cache lifetimes.</p>
+                <div class="fix"><strong>How to fix:</strong> Serve fingerprinted static assets with Cache-Control: public, max-age=31536000, immutable.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (3)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/about</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/contact</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="security" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">X-Content-Type-Options missing</span><br>
+                  <span class="muted small">Security · <span class="num">1</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Browsers may MIME-sniff responses.</p>
+                <div class="fix"><strong>How to fix:</strong> Send &quot;X-Content-Type-Options: nosniff&quot;.</div>
+                              </div>
+            </details>
+          </li>
+                  <li>
+            <details class="issue" data-category="on_page" data-severity="low">
+              <summary>
+                <span class="pill low">low</span>
+                <span>
+                  <span class="t">Multiple H1 headings</span><br>
+                  <span class="muted small">On-Page SEO · <span class="num">2</span> affected</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </summary>
+              <div class="body">
+                <p>Pages with several H1s dilute the main topic signal.</p>
+                <div class="fix"><strong>How to fix:</strong> Use one H1 for the main title and H2/H3 for sub-sections.</div>
+                                  <div class="stack" style="gap:6px">
+                    <span class="eyebrow">Affected (2)</span>
+                    <ul class="urls">
+                                              <li>https://sunriseplumbingheatingcooling.com/ (2 H1s)</li>
+                                              <li>https://sunriseplumbingheatingcooling.com/ols/products (2 H1s)</li>
+                                          </ul>
+                                      </div>
+                              </div>
+            </details>
+          </li>
+              </ul>
+      <p class="empty" id="no-match" hidden>No issues match these filters.</p>
+      </section>
+
+    <section class="card stack">
+    <h2>Lighthouse lab data <span class="muted small">(mobile)</span></h2>
+    <div class="tbl"><table>
+      <thead><tr><th>URL</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>FCP</th><th>LCP</th><th>CLS</th><th>TBT</th><th>INP*</th><th>SI</th></tr></thead>
+      <tbody>
+              <tr>
+          <td class="url">https://sunriseplumbingheatingcooling.com/</td>
+                                    <td class="num band-poor"><strong>38</strong></td>
+                          <td class="num band-good"><strong>88</strong></td>
+                          <td class="num band-ex"><strong>96</strong></td>
+                          <td class="num band-ex"><strong>92</strong></td>
+                        <td class="num">1.1 s</td>
+            <td class="num">6.5 s</td>
+            <td class="num">0.003</td>
+            <td class="num">2700 ms</td>
+            <td class="num">1670 ms</td>
+            <td class="num">22.5 s</td>
+                  </tr>
+              <tr>
+          <td class="url">https://sunriseplumbingheatingcooling.com/about</td>
+                                    <td class="num band-ni"><strong>70</strong></td>
+                          <td class="num band-ex"><strong>98</strong></td>
+                          <td class="num band-ex"><strong>96</strong></td>
+                          <td class="num band-ex"><strong>100</strong></td>
+                        <td class="num">0.9 s</td>
+            <td class="num">0.9 s</td>
+            <td class="num">0</td>
+            <td class="num">2631 ms</td>
+            <td class="num">1629 ms</td>
+            <td class="num">3.5 s</td>
+                  </tr>
+              <tr>
+          <td class="url">https://sunriseplumbingheatingcooling.com/contact</td>
+                                    <td class="num band-ni"><strong>65</strong></td>
+                          <td class="num band-ex"><strong>94</strong></td>
+                          <td class="num band-good"><strong>75</strong></td>
+                          <td class="num band-ex"><strong>100</strong></td>
+                        <td class="num">0.8 s</td>
+            <td class="num">2.4 s</td>
+            <td class="num">0</td>
+            <td class="num">3783 ms</td>
+            <td class="num">2320 ms</td>
+            <td class="num">4.6 s</td>
+                  </tr>
+            </tbody>
+    </table></div>
+    <p class="muted small">* INP is estimated from Total Blocking Time. Real INP needs field data from real visitors.</p>
+  </section>
+  
+      <section class="card stack" id="aeo">
+    <div class="aeo-head">
+      <div class="gauge">
+        <svg viewBox="0 0 100 100" role="img" aria-label="AI Answer Readiness: 69">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="9"></circle>
+                      <circle class="stroke-ni" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round"
+                    stroke-dasharray="182.09 263.89" transform="rotate(-90 50 50)"></circle>
+                    <text x="50" y="50" text-anchor="middle" dominant-baseline="central" class="val band-ni" style="fill: currentColor">69</text>
+        </svg>
+        <span class="small band-ni">Needs Improvement</span>
+      </div>
+      <div class="stack" style="gap:6px">
+        <h2>AI Answer Readiness (AEO)</h2>
+        <p class="muted">How easily AI assistants and answer engines (ChatGPT, Google AI Overviews, Perplexity, Copilot) can reach, understand and quote this site.</p>
+        <p class="small muted"><strong>Separate score</strong>: not included in the Health score above.</p>
+                  <p class="essentials"><strong>Missing essentials:</strong> business identity data. The score cannot reach "Good" until these are in place.</p>
+              </div>
+    </div>
+
+                <div class="kv">
+        <div><span>AI answer engines allowed</span><span class="num ok">8 of 8</span></div>
+        <div><span>AI training crawlers allowed</span><span class="num">6 of 6</span></div>
+        <div><span>Question-style headings</span><span class="num">0 on 0 pages</span></div>
+        <div><span>Pages with FAQ structured data</span><span class="num">0</span></div>
+        <div><span>Business identity data</span><span class="bad">Missing</span></div>
+        <div><span>Linked business profiles</span><span class="num">0</span></div>
+        <div><span>llms.txt</span><span class="muted">Not found</span></div>
+        <div><span>Content without JavaScript</span><span class="muted small">Checked</span></div>
+      </div>
+      
+              <div class="tbl"><table>
+          <thead><tr><th>AI crawler</th><th>Used by</th><th>Purpose</th><th>Access</th></tr></thead>
+          <tbody>
+                      <tr>
+              <td class="mono">OAI-SearchBot</td>
+              <td>OpenAI (ChatGPT search)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">ChatGPT-User</td>
+              <td>OpenAI (ChatGPT browsing)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">PerplexityBot</td>
+              <td>Perplexity</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Perplexity-User</td>
+              <td>Perplexity (user requests)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Claude-SearchBot</td>
+              <td>Anthropic (Claude search)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Claude-User</td>
+              <td>Anthropic (Claude user requests)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Bingbot</td>
+              <td>Microsoft (Bing, Copilot)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Googlebot</td>
+              <td>Google (Search, AI Overviews)</td>
+              <td>Answers &amp; AI search</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">GPTBot</td>
+              <td>OpenAI</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">ClaudeBot</td>
+              <td>Anthropic</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Google-Extended</td>
+              <td>Google (Gemini)</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Applebot-Extended</td>
+              <td>Apple</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">CCBot</td>
+              <td>Common Crawl</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                      <tr>
+              <td class="mono">Meta-ExternalAgent</td>
+              <td>Meta</td>
+              <td>Model training</td>
+              <td><span class="ok">Allowed</span></td>
+            </tr>
+                    </tbody>
+        </table></div>
+      
+      <h3>AEO issues <span class="muted num">(2)</span></h3>
+              <ul class="issues">
+                      <li>
+              <details class="issue aeo-issue">
+                <summary>
+                  <span class="pill high">high</span>
+                  <span><span class="t">No business identity structured data</span><br><span class="muted small"><span class="num">1</span> affected</span></span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </summary>
+                <div class="body">
+                  <p>No page describes the business with Organization or LocalBusiness structured data (name, address, phone, area served). AI assistants rely on it to identify the business and recommend it for local questions.</p>
+                  <div class="fix"><strong>How to fix:</strong> Add Organization or the most specific LocalBusiness type (e.g. Plumber) to the homepage with name, address, phone, opening hours and areas served.</div>
+                                      <ul class="urls">
+                      <li>https://sunriseplumbingheatingcooling.com/</li>                    </ul>
+                                  </div>
+              </details>
+            </li>
+                      <li>
+              <details class="issue aeo-issue">
+                <summary>
+                  <span class="pill low">low</span>
+                  <span><span class="t">No llms.txt file</span><br><span class="muted small"><span class="num">1</span> affected</span></span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </summary>
+                <div class="body">
+                  <p>The site has no /llms.txt, an emerging plain-text guide that points AI tools to a site&#039;s most important pages. Support from AI providers is still limited, so this is a low-priority improvement.</p>
+                  <div class="fix"><strong>How to fix:</strong> Publish /llms.txt with a one-paragraph description of the business and links to the key service, pricing, FAQ and contact pages.</div>
+                                      <ul class="urls">
+                      <li>https://sunriseplumbingheatingcooling.com/llms.txt</li>                    </ul>
+                                  </div>
+              </details>
+            </li>
+                  </ul>
+            </section>
+  
+  
+    <section class="card stack" id="keywords">
+    <div class="stack" style="gap:6px">
+      <h2>Keyword suggestions (AI search &amp; AEO)</h2>
+      <p class="muted">Keyword and question ideas based on the services found on the site and its location. No search-volume data.</p>
+    </div>
+    <div class="kw-lock">
+      <div class="kw-blur stack" aria-hidden="true">
+        <div class="chips">
+          <span class="chip" aria-pressed="true">All</span><span class="chip">Questions</span><span class="chip">Local</span><span class="chip">Buying intent</span><span class="chip">Brand</span>
+        </div>
+        <div class="tbl"><table>
+          <thead><tr><th>Keyword / question</th><th>Type</th><th>Topic</th></tr></thead>
+          <tbody>
+                      <tr><td>Lorem ipsum dolor sit amet consectetur adipiscing</td><td>Question</td><td>Lorem ipsum</td></tr>
+                      <tr><td>Sed do eiusmod tempor incididunt ut labore</td><td>Question</td><td>Lorem ipsum</td></tr>
+                      <tr><td>Ut enim ad minim veniam quis</td><td>Local</td><td>Dolor sit amet</td></tr>
+                      <tr><td>Nostrud exercitation ullamco</td><td>Buying intent</td><td>Dolor sit amet</td></tr>
+                      <tr><td>Duis aute irure dolor in reprehenderit voluptate</td><td>Question</td><td>Consectetur</td></tr>
+                      <tr><td>Excepteur sint occaecat cupidatat non</td><td>Local</td><td>Consectetur</td></tr>
+                      <tr><td>Sunt in culpa qui officia deserunt</td><td>Buying intent</td><td>Adipiscing elit</td></tr>
+                      <tr><td>Mollit anim id est laborum sed ut perspiciatis</td><td>Question</td><td>Adipiscing elit</td></tr>
+                      <tr><td>Nemo enim ipsam voluptatem quia</td><td>Local</td><td>Tempor incididunt</td></tr>
+                      <tr><td>Neque porro quisquam est qui dolorem</td><td>Brand</td><td>Tempor incididunt</td></tr>
+                    </tbody>
+        </table></div>
+      </div>
+      <div class="kw-cta">
+        <div class="box">
+          <span class="lock" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <span class="tag">Premium insight</span>
+          <h3><span class="num">27</span> keyword ideas are ready for this site </h3>
+          <p class="muted">Keyword and question ideas built around your services and location, written the way people search on Google and ask AI assistants.</p>
+          <ul class="perks">
+            <li>Question-style keyword ideas for each service you offer</li>
+            <li>Local and buying-intent keywords for your area</li>
+            <li>Content ideas to get quoted by AI assistants</li>
+          </ul>
+          <p><strong>Contact us to unlock your full keyword report.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+        <section class="card stack">
+      <h2>Security checks</h2>
+                  <div class="kv">
+        <div><span>Valid HTTPS certificate</span><span class="ok">Yes</span></div>
+        <div><span>HTTP redirects to HTTPS</span><span class="ok">Yes</span></div>
+                              <div><span>Certificate days left</span><span class="num ok">94</span></div>
+                          <div><span>Legacy TLS 1.0/1.1 off</span><span class="ok">Yes</span></div>
+        <div><span>HSTS</span><span class="ok">Yes</span></div>
+        <div><span>Content-Security-Policy</span><span class="ok">Yes</span></div>
+        <div><span>Clickjacking protection</span><span class="ok">Yes</span></div>
+        <div><span>X-Content-Type-Options</span><span class="bad">No</span></div>
+        <div><span>Referrer-Policy</span><span class="bad">No</span></div>
+        <div><span>Permissions-Policy</span><span class="bad">No</span></div>
+      </div>
+          </section>
+    
+    <section class="card stack">
+      <h2>Crawl overview</h2>
+      <div class="kv">
+                  <div><span>HTTP 200</span><span class="num">5 pages</span></div>
+                <div><span>robots.txt</span><span class="ok">Found</span></div>
+        <div><span>XML sitemap</span>
+                      <span class="ok num">Found (5 URLs)</span>
+                  </div>
+      </div>
+            <h3>Structured data</h3>
+              <p class="muted small">No structured data detected.</p>
+          </section>
+  </div>
+
+  <footer>
+    Audit d12372d6-7fc9-4895-86ed-8545c606a3c2 · Report exported December 17, 2026, 11:09 PM
+  </footer>
+</div>
+
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Theme toggle (remembered per browser when storage is available).
+  var toggle = document.getElementById('theme-toggle');
+  try { var saved = localStorage.getItem('audit-report-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('audit-report-theme', next); } catch (e) {}
+    });
+  }
+
+  // Issue filters: category chips, severity tiles, free-text search.
+  var issues = Array.prototype.slice.call(document.querySelectorAll('#issue-list .issue'));
+  if (!issues.length) return;
+  var state = { cat: '', sev: '', q: '' };
+  var count = document.getElementById('issue-count');
+  var noMatch = document.getElementById('no-match');
+  issues.forEach(function (d) { d._text = d.textContent.toLowerCase(); });
+
+  function apply() {
+    var shown = 0;
+    issues.forEach(function (d) {
+      var ok = (!state.cat || d.dataset.category === state.cat) &&
+               (!state.sev || d.dataset.severity === state.sev) &&
+               (!state.q || d._text.indexOf(state.q) !== -1);
+      d.parentElement.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = '(' + shown + (shown !== issues.length ? ' of ' + issues.length : '') + ')';
+    noMatch.hidden = shown !== 0;
+  }
+
+  document.querySelectorAll('[data-cat-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cat = b.dataset.catFilter;
+      document.querySelectorAll('[data-cat-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
+  });
+  document.querySelectorAll('[data-sev-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.sev = state.sev === b.dataset.sevFilter ? '' : b.dataset.sevFilter;
+      document.querySelectorAll('[data-sev-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.sevFilter === state.sev)); });
+      apply();
+      document.getElementById('issues').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  var search = document.getElementById('issue-search');
+  search.addEventListener('input', function () { state.q = search.value.trim().toLowerCase(); apply(); });
+
+  function setAll(open) { issues.forEach(function (d) { if (!d.parentElement.hidden) d.open = open; }); }
+  document.getElementById('expand-all').addEventListener('click', function () { setAll(true); });
+  document.getElementById('collapse-all').addEventListener('click', function () { setAll(false); });
+
+  // Printing shows every issue expanded.
+  var allDetails = Array.prototype.slice.call(document.querySelectorAll('details.issue'));
+  var printOpen = [];
+  window.addEventListener('beforeprint', function () { printOpen = allDetails.map(function (d) { return d.open; }); allDetails.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { allDetails.forEach(function (d, i) { d.open = printOpen[i]; }); });
+})();
+</script>
+
+</body>
+</html>
